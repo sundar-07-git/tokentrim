@@ -2,7 +2,7 @@
 
 Tokentrim is a free LLM cost optimizer for Meterline. Describe your LLM workload by hand or in plain English, and it shows which cheaper model, caching, batching and routing moves cut the bill, with every price taken from a provider's official page. The arithmetic is deterministic code, and the report has a public share link.
 
-**Live site:** _TODO: add the deployed URL after the first Vercel deploy_
+**Live site:** https://tokentrim-rose.vercel.app
 **Demo video:** _TODO: add the video link_
 
 ## Screenshots
