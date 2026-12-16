@@ -37,7 +37,9 @@ Environment variables are listed in `.env.example`. Secrets are never committed 
 | PROMPTS.md | The intake prompt, schema and why |
 | TESTS.md | What the 21 tests prove |
 | GTM.md, UNIT_ECONOMICS.md | Go-to-market plan and cost model |
-| BUILD_LOG.md, RETRO.md | Honest daily log and retrospective |
+| BUILD_LOG.md, RETRO.md | Daily log and retrospective |
+| CUSTOMER_CONVERSATIONS.md | Notes from three real conversations |
+| LANDING_COPY.md, METRICS.md | Landing page copy and the metrics plan |
 
 ## Decisions
 

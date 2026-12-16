@@ -17,6 +17,29 @@ const example = analyse(EXAMPLE);
 
 const TICKER = ["downgrade the model", "cache the prefix", "batch the night jobs", "route the easy half", "keep the quality bar"];
 
+const FAQ: [string, string][] = [
+  [
+    "Is my data stored?",
+    "Your workload lines (models, volumes, token sizes) are stored under a random link id so the share page works. Your email, company and role are stored separately and only if you submit the save form; they never appear on the public page. If you use the plain-English box, your description is sent to Google's Gemini API to extract the fields and we do not store the text. For rate limiting we keep a salted hash of your IP, not the IP itself.",
+  ],
+  [
+    "How accurate is this?",
+    "It is an estimate. Prices come from each provider's official page (checked 2026-12-16) and the maths is deterministic code you can read. The quality tiers that decide which cheaper model is acceptable are our own judgement, so test a recommended model on your own data before you switch.",
+  ],
+  [
+    "Why is AI only used for the plain-English box?",
+    "Costs and recommendations must be checkable, so no AI touches them. The AI only turns your description into form fields, marks what it guessed, and you review and edit everything before anything is calculated. If it fails, the manual form works the same.",
+  ],
+  [
+    "What if I am already efficient?",
+    "We say so. If the setup is already efficient or the saving is under $50 a month, the report tells you honestly and offers a price-drop alert instead of a sales call.",
+  ],
+  [
+    "Where does the 20% Meterline discount come from?",
+    "We assume a flat 20% off list price for committed capacity so you can see what it adds on top of the other levers. A real quote depends on your volume and terms.",
+  ],
+];
+
 export default function Home() {
   return (
     <>
@@ -31,8 +54,8 @@ export default function Home() {
               Your LLM bill, <span className="marker">trimmed</span>.
             </h1>
             <p className="rise-3 mt-6 max-w-xl text-lg sm:text-xl">
-              Most teams pick one model at launch and never look again. Tell us what you run and see which cheaper
-              model, cache, batch and routing moves cut the bill, priced from each provider&apos;s official page.
+              Find out which cheaper model, cache, batch and routing moves would cut your LLM API bill. Free, no login,
+              priced from official pages.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <a href="#calculator" className="btn text-lg">
@@ -117,6 +140,24 @@ export default function Home() {
                 <h3 className="mt-2 text-xl font-extrabold">{h}</h3>
                 <p className="mt-2">{p}</p>
               </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Wave from="warm" to="cool" />
+
+      <section className="theme-cool py-14" aria-labelledby="faq-h">
+        <div className="mx-auto max-w-3xl px-5">
+          <h2 id="faq-h" className="display text-4xl sm:text-5xl">
+            Questions, <span className="marker">answered</span>
+          </h2>
+          <div className="mt-8 space-y-3">
+            {FAQ.map(([q, a]) => (
+              <details key={q} className="card group p-5">
+                <summary className="cursor-pointer text-lg font-extrabold">{q}</summary>
+                <p className="mt-3">{a}</p>
+              </details>
             ))}
           </div>
         </div>

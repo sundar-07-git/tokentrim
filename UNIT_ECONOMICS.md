@@ -1,43 +1,44 @@
 # UNIT_ECONOMICS.md
 
-All numbers below are estimates from the code and public price pages, not measured results. The product has no paying customers yet, so nothing here is revenue data.
+Every figure below is an assumption chosen to show the maths, not a measurement. Replace each with real data once the tool has traffic.
 
-## Cost to serve one report
+## What a converted customer is worth
 
-- **Compute and hosting**: the report page is a database read plus arithmetic. On Vercel's free tier this is effectively zero at low volume.
-- **LLM intake** (only if the visitor uses plain English): one Gemini Flash-Lite call of roughly 1,300 input and 300 output tokens. At that model's list price this is a fraction of a cent (Gemini 3.1 Flash-Lite lists $0.25 in and $1.50 out per 1M tokens). We reserve a deliberately pessimistic cost per call against the daily cap, so the real spend is well below the reserved amount.
-- **Database**: one small row per report and per lead; negligible.
-- **Email**: one Resend message per lead. Free tier at small volume; roughly a tenth of a cent per email on paid plans.
+Assumptions: a typical converted customer routes **$5,000 a month** of API spend through Meterline. Meterline keeps about **6% of managed spend** as gross margin (it buys committed capacity at a discount and resells below list). Gross profit per customer: $5,000 x 6% = $300 a month, **$3,600 a year**. Expected life 2 years, so lifetime value is about **$7,200**.
 
-Rough all-in marginal cost: under one cent per report with intake, effectively zero without it.
+## Funnel for 1,000 visitors
 
-## Cost of abuse
+| Step | Rate (assumed) | Result |
+|---|---|---|
+| Visitor to completed report | 40% | 400 |
+| Report to email saved | 12% | 48 |
+| Leads with over $1,000/month savings | 30% | 14 |
+| High-savings leads who book a call | 25% | 3.6 |
+| Call to paying customer | 20% | 0.72 |
 
-The worst case is capped by design: a hard daily LLM spend cap (default $1, never above $5), per-IP rate limits and a 1,500-character input limit. The most a determined visitor can cost us in one day is the cap.
+So about **1,390 visitors produce one customer**.
 
-## Value of a lead
+## Customer acquisition cost per channel
 
-The report is a lead magnet for Meterline, which sells committed API capacity. The report shows the CTA only when modelled savings exceed $1,000 a month, so the leads who see it are the ones with a real bill.
+Founder time is the only cost, valued at $50 an hour.
 
-An illustrative model, to be replaced with real data:
+| Channel | Cost | Expected visitors | Customers | CAC |
+|---|---|---|---|---|
+| Show HN | 8 hours = $400 | 3,000 | 2.2 | about $180 |
+| Reddit posts | 12 hours = $600 | 2,500 | 1.8 | about $330 |
+| Direct outreach | 20 hours = $1,000 | 400 (higher intent, 3x conversion) | 0.9 | about $1,100 |
+| Newsletters and Discords | 5 hours = $250 | 800 | 0.6 | about $420 |
 
-| Assumption | Value (guess) |
-|---|---|
-| Visitors who finish a report | 100 |
-| Report to lead conversion | 10% |
-| Leads with over $1,000/month savings | 30% of leads |
-| Call-to-customer conversion | 10% |
-| Customer lifetime value | unknown, set by Meterline |
+All are below one third of lifetime value ($2,400), so all are profitable at these rates. Direct outreach is the most expensive, but it finds the larger accounts.
 
-At these guesses 100 reports yield about 10 leads, 3 qualified, and roughly 0.3 customers. Marginal cost for those 100 reports is a few dollars at most. Even a low customer value pays this back, so the open question is traffic and conversion, not cost to serve.
+## Conversion needed for profit
+
+To keep CAC under $2,400 on $50-an-hour time, a channel has to produce a customer for under 48 hours of work. At 1,390 visitors per customer, that means roughly 29 visitors per hour of effort, a low bar for HN and Reddit. The risky step is call to customer: at the assumed 20%, Reddit costs about $330 per customer, and it only passes the $2,400 limit if call-to-customer falls below roughly 3%.
+
+## What must be true for $1M ARR in 18 months
+
+At $3,600 gross profit per customer a year, $1M needs about 278 customers, or roughly 15 new customers a month. At 0.72 customers per 1,000 visitors that is about **21,000 visitors a month**, sustained by search ("reduce OpenAI API cost"), share links and a repeat audience. It also requires that the estimated savings turn into actual commitments, that Meterline can really deliver the 20% discount, and that average managed spend is nearer $5,000 than $500. If average spend is $1,000, the customer count needed rises fivefold and the plan fails.
 
 ## What we do not know
 
-- The real report-to-lead conversion rate.
-- Meterline's margin and lifetime value per customer.
-- Whether the estimated savings convert into actual commitments, since our levers use list prices and judgement-based quality tiers.
-- How many visitors will use the plain-English intake.
-
-## What to measure first
-
-Reports completed, lead conversion, share of leads above $1,000/month, and actual LLM spend per day against the cap. Replace the guesses above with these once there is traffic.
+Real conversion rates, Meterline's true margin and contract size, and whether visitors trust a free tool from a vendor. The first 30 days of traffic should replace every assumed rate above.

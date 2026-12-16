@@ -1,36 +1,37 @@
 # GTM.md
 
-This is a plan and a set of hypotheses. No customer conversations are recorded here: those have to be done by a person, and any that happen will be written up in BUILD_LOG.md and RETRO.md, not invented here.
+This is a plan built on assumptions. No user numbers or conversations appear here; the real conversations are in CUSTOMER_CONVERSATIONS.md.
 
-## Who it is for
+## The exact target user
 
-Small teams, 2 to 50 engineers, who ship a product on one LLM API, picked it at launch and have never revisited it. The monthly bill is large enough to notice, often $1,000 to $30,000, and nobody owns it. Typical people: the founder-CTO, a staff engineer asked to "look at costs", and a technical product lead.
+A **founder-CTO or first senior backend engineer at a seed to Series A SaaS company with 5 to 40 engineers**, whose product calls an LLM API in production and whose monthly API bill is roughly $2,000 to $30,000. The bill is big enough to show up in a finance review, and nobody owns it.
 
-## Why they would use a free calculator
+## The moment they need it
 
-They do not know whether a cheaper model, caching or batching would save meaningful money, and finding out normally takes days of reading six pricing pages. A two-minute estimate that shows its arithmetic is easier to justify than a consultation.
+The invoice jumped again, or finance asked "why is the AI line up 40% this quarter?", or an investor asked about gross margin. They search for things like "reduce OpenAI API cost", "GPT-4 alternative cheaper", "prompt caching savings" and "OpenAI batch API discount". They want a number to bring back to the team, not a consulting call.
 
-## Channels, in order of expected cost per lead
+## Where they spend time
 
-1. **Communities where this pain is stated out loud**: Hacker News "Show HN", r/LLMDevs and r/LocalLLaMA, Indie Hackers, and engineering Slack and Discord groups. Post the tool with an honest worked example, not an ad.
-2. **Search**: pages for "reduce OpenAI API cost", "prompt caching savings calculator" and "batch API discount". The methodology page is written to be useful by itself.
-3. **Share links**: every report has a public URL with a rich preview, so a CTO who sends it to a cofounder is free distribution.
-4. **Direct outreach**: 20 to 30 founders whose products visibly use LLMs, with a message offering a free run of their numbers. Small, personal, and the way to learn what is wrong.
+Hacker News (Show HN and the front page), r/LLMDevs, r/LocalLLaMA and r/ChatGPTCoding, the Latent Space and Ben's Bites style AI newsletters, the AI Engineer community and similar Discords, Indie Hackers, and X lists of people who build with LLMs.
 
-## Positioning
+## First 100 users in 30 days, no paid budget
 
-Honest by default. If savings are small the tool says so and offers a price alert instead of a sales call. That honesty is the difference from an agency calculator that always says "you could save 60%".
+| Channel | Action | Target users |
+|---|---|---|
+| Show HN | One post with a real worked example, posted on a weekday morning US time, with a founder in the comments for 6 hours | 40 |
+| Reddit | Three posts in the communities above, each a useful write-up ("how we cut a support bot's bill") with the tool as the worked example | 25 |
+| Direct outreach on X and email | 40 personal messages to founders who publicly mention LLM costs, offering to run their numbers | 15 |
+| Newsletters and Discords | Submit to 5 AI newsletters and share in 3 Discords where the rules allow it | 10 |
+| Share links | Every report has a public link and preview image; engineers forward them to cofounders | 10 |
 
-## Conversion path
+## A channel only Meterline could use
 
-Visitor, report, optional email for a link, and for savings over $1,000 a month a Meterline call. The first-order metric is the share of completed reports that leave an email, and the second is the share of those that book a call.
+Meterline runs a routing gateway, so it can see real traffic of customers who opt in. It can offer a "your real traffic, measured" version of the report, which no outsider can do. Existing customers who share reports also bring peers who run similar workloads.
+
+## What good week-1 numbers look like
+
+About 300 visitors, 120 completed reports (40%), 15 emails saved (12% of reports), 4 reports showing over $1,000 a month of savings, and 1 call booked. The numbers that matter most are completion rate and email rate, not traffic.
 
 ## Risks
 
-- Estimates rest on list prices and judgement-based quality tiers. A wrong promise of savings costs trust, so every report says what it assumes and that results must be tested.
-- Prices change often, so the catalogue needs regular re-checking.
-- A calculator can be copied; the durable asset is Meterline's real discounted capacity and the trust built by being accurate.
-
-## First 30 days
-
-Week 1: talk to 5 to 10 real teams about how they choose and review models. Week 2: fix what they say is confusing. Week 3: launch on two communities. Week 4: read the lead data and decide whether to continue, narrow the audience or change the offer.
+Estimates rest on list prices and tier judgement, so a wrong promise hurts trust: every report says what it assumes. Prices change often, so the catalogue needs regular re-checking. The calculator is easy to copy; what is hard to copy is Meterline's real discounted capacity.

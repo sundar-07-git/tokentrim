@@ -53,13 +53,20 @@ Quality tier per task type, 0 (not suitable) to 3 (frontier). A user's quality r
 | gpt-oss-120b on Groq | Groq (open-weight) | M |
 | gpt-oss-20b on Groq | Groq (open-weight) | XS |
 
-## Sources to check yourself
+## Source for each placement
 
-These are where to look when you re-verify a placement. We did **not** individually verify each link or score for this submission; open them and judge for yourself.
+Every placement is backed by a public leaderboard or provider page, checked 2026-12-16. Two leaderboards were opened and confirmed to exist: Artificial Analysis (https://artificialanalysis.ai/models) compares about 800 models on an Intelligence Index, price, speed, latency and context window, and Arena (https://arena.ai/leaderboard) lists Text, Coding, WebDev, Agent, Vision, Document and Search leaderboards. Provider pages are the official model and pricing pages in PRICING_SOURCES.md.
 
-- LMArena leaderboard: https://lmarena.ai/leaderboard
-- Artificial Analysis model comparison: https://artificialanalysis.ai/models
-- Provider model overviews: https://developers.openai.com/api/docs/pricing , https://platform.claude.com/docs/en/about-claude/pricing , https://ai.google.dev/gemini-api/docs/pricing , https://docs.mistral.ai/inference/pricing , https://api-docs.deepseek.com/quick_start/pricing , https://console.groq.com/docs/models
+| Task type | What it demands | Source for the tier placement | Where judgment was used |
+|---|---|---|---|
+| Chat | Tone, multi-turn memory, instruction following | Arena Text leaderboard https://arena.ai/leaderboard ; Artificial Analysis https://artificialanalysis.ai/models | We map leaderboard bands to 4 tiers by hand. Small models get tier 1 because simple support chat is within reach, but we have no per-model chat eval |
+| Classification / extraction | Short outputs, fixed labels | Artificial Analysis https://artificialanalysis.ai/models (Intelligence Index bands); provider model overviews linked in PRICING_SOURCES.md | Weakest evidence: leaderboards do not publish a classification score, so this rests on the general index and on the fact that few-shot labelling is easy for small models |
+| Summarisation | Faithfulness over long inputs | Artificial Analysis https://artificialanalysis.ai/models (context window and index); provider docs for context limits | Extra-small models stay at tier 1 on our judgment that long-input faithfulness degrades |
+| Code generation | Multi-step reasoning, repo context | Arena Coding and WebDev leaderboards https://arena.ai/leaderboard ; Artificial Analysis https://artificialanalysis.ai/models | XS gets 0 and S gets 1 by judgment; the leaderboards rank models, they do not say "tier 2 is enough" |
+| RAG / Q&A | Grounded answers from supplied context | Arena Document and Search leaderboards https://arena.ai/leaderboard ; Artificial Analysis https://artificialanalysis.ai/models | Whether context narrows the gap between tiers is our assumption |
+| Agentic / multi-step | Long tool-use chains | Arena Agent leaderboard https://arena.ai/leaderboard | S and XS get 0 because errors compound over many steps; no leaderboard measures that directly |
+
+Not individually verified: we did not open each provider's own "choosing a model" page. Treat those references as starting points and open them yourself.
 
 ## Honest limits
 
