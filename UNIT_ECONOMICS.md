@@ -5,7 +5,7 @@ All numbers below are estimates from the code and public price pages, not measur
 ## Cost to serve one report
 
 - **Compute and hosting**: the report page is a database read plus arithmetic. On Vercel's free tier this is effectively zero at low volume.
-- **LLM intake** (only if the visitor uses plain English): one Gemini Flash-Lite call of roughly 1,300 input and 300 output tokens. At that model's list price this is a fraction of a cent. We reserve a deliberately pessimistic cost per call against the daily cap, so the real spend is well below the reserved amount.
+- **LLM intake** (only if the visitor uses plain English): one Gemini Flash-Lite call of roughly 1,300 input and 300 output tokens. At that model's list price this is a fraction of a cent (Gemini 3.1 Flash-Lite lists $0.25 in and $1.50 out per 1M tokens). We reserve a deliberately pessimistic cost per call against the daily cap, so the real spend is well below the reserved amount.
 - **Database**: one small row per report and per lead; negligible.
 - **Email**: one Resend message per lead. Free tier at small volume; roughly a tenth of a cent per email on paid plans.
 

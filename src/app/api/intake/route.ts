@@ -41,7 +41,7 @@ export async function POST(req: Request) {
   }
 
   // 4. Call the model with structured output and a timeout.
-  const model = process.env.GEMINI_MODEL ?? "gemini-2.5-flash-lite";
+  const model = process.env.GEMINI_MODEL ?? "gemini-3.1-flash-lite";
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: "POST",

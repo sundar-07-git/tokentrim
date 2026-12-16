@@ -4,7 +4,7 @@ The only AI feature is the plain-English intake (`POST /api/intake`). Everything
 
 ## Model and call
 
-- Model: Gemini `gemini-2.5-flash-lite` (set by `GEMINI_MODEL`), chosen because it is cheap and supports structured JSON output.
+- Model: Gemini `gemini-3.1-flash-lite` (set by `GEMINI_MODEL`; the older 2.5 Flash-Lite returned 404 for our new key), chosen because it is cheap and supports structured JSON output.
 - Called with `responseMimeType: application/json` and a `responseSchema` (below), temperature 0, `maxOutputTokens` 1500, 12 second timeout.
 - The reply is parsed, then validated again in code with Zod (`parseIntake` in `src/lib/intake.ts`). The schema sent to Gemini is a hint; the Zod check is the real gate.
 

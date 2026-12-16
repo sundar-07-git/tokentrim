@@ -18,7 +18,7 @@ export function rateLimit(req: Request, name: string, limit: number, windowSecon
 
 /**
  * Worst-case price per 1M tokens we budget for, deliberately higher than the model we use
- * (gemini-2.5-flash-lite is $0.10 / $0.40). Over-estimating makes the cap trip early, never late.
+ * (gemini-3.1-flash-lite is $0.25 / $1.50). Over-estimating makes the cap trip early, never late.
  */
 const BUDGET_PRICE = { inputPerM: 0.3, outputPerM: 2.5 };
 export const MAX_OUTPUT_TOKENS = 1500;
