@@ -1,3 +1,4 @@
+import { cleanEnv } from "./env";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { customAlphabet } from "nanoid";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -16,8 +17,8 @@ const newId = customAlphabet("23456789abcdefghijkmnpqrstuvwxyz", 10);
 let client: SupabaseClient | null | undefined;
 function db(): SupabaseClient | null {
   if (client !== undefined) return client;
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = cleanEnv("SUPABASE_URL");
+  const key = cleanEnv("SUPABASE_SERVICE_ROLE_KEY");
   client = url && key ? createClient(url, key, { auth: { persistSession: false } }) : null;
   return client;
 }
@@ -125,7 +126,7 @@ export async function bumpCounter(key: string, limit: number, windowSeconds: num
   });
   // Fail closed: if the counter store is down we refuse rather than risk uncapped spend.
   if (error) {
-    console.error("bump_counter failed:", error.code, error.message);
+    console.error("bump_counter failed, code:", error.code);
     return false;
   }
   return data === true;

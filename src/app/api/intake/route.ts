@@ -1,3 +1,4 @@
+import { cleanEnv } from "@/lib/env";
 import { NextResponse } from "next/server";
 import {
   INTAKE_RESPONSE_SCHEMA,
@@ -30,7 +31,7 @@ export async function POST(req: Request) {
     return fallback(`That description is too long (limit ${MAX_DESCRIPTION_CHARS} characters). Shorten it or use the manual form.`, 413);
   }
 
-  const key = process.env.GEMINI_API_KEY;
+  const key = cleanEnv("GEMINI_API_KEY");
   if (!key) return fallback("The AI helper is switched off right now. The manual form works the same.");
 
   // 3. Hard daily spend cap: reserve budget BEFORE calling the model.

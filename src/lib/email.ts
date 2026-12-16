@@ -1,7 +1,8 @@
+import { cleanEnv } from "./env";
 import { Resend } from "resend";
 
 export function siteUrl(): string {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  const explicit = cleanEnv("NEXT_PUBLIC_SITE_URL");
   if (explicit) return explicit.replace(/\/$/, "");
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
   return vercel ? `https://${vercel}` : "http://localhost:3000";
@@ -12,7 +13,7 @@ const escapeHtml = (s: string) =>
 
 /** Sends the saved-report email. Best effort: a failure never blocks the lead from being stored. */
 export async function sendReportEmail(to: string, reportId: string, annualSavings: number, optedAlerts: boolean): Promise<boolean> {
-  const key = process.env.RESEND_API_KEY;
+  const key = cleanEnv("RESEND_API_KEY");
   if (!key) return false;
   const link = `${siteUrl()}/r/${reportId}`;
   const money = `$${Math.round(annualSavings).toLocaleString("en-US")}`;
