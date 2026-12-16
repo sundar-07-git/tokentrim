@@ -36,7 +36,7 @@ All are below one third of lifetime value ($2,400), so all are profitable at the
 
 Taking Reddit, the costliest of the cheap channels ($600 for 2,500 visitors), and letting one funnel step fall while the others stay at the assumed rates: it needs 0.25 customers to stay under the $2,400 CAC limit, which is 14% of the 1.8 we expect. So the break-even rates are about **1.7% report to email** (assumed 12%), **3.5% of high-savings leads booking a call** (assumed 25%) and **2.8% call to paying customer** (assumed 20%). If two steps fall at once the margin shrinks fast.
 
-To keep CAC under $2,400 on $50-an-hour time, a channel has to produce a customer for under 48 hours of work. At 1,390 visitors per customer, that means roughly 29 visitors per hour of effort, a low bar for HN and Reddit. The risky step is call to customer: at the assumed 20%, Reddit costs about $330 per customer, and it only passes the $2,400 limit if call-to-customer falls below roughly 3%.
+To keep CAC under $2,400 on $50-an-hour time, a channel has to produce a customer for under 48 hours of work. At 1,390 visitors per customer, that means roughly 29 visitors per hour of effort, a low bar for HN and Reddit. The risky step is call to customer: at the assumed 20%, Reddit costs about $330 per customer, and it stays under the $2,400 limit as long as call-to-customer stays above roughly 3%.
 
 ## What must be true for $1M ARR in 18 months
 
