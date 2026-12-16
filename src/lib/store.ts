@@ -124,6 +124,9 @@ export async function bumpCounter(key: string, limit: number, windowSeconds: num
     p_amount: amount,
   });
   // Fail closed: if the counter store is down we refuse rather than risk uncapped spend.
-  if (error) return false;
+  if (error) {
+    console.error("bump_counter failed:", error.code, error.message);
+    return false;
+  }
   return data === true;
 }
