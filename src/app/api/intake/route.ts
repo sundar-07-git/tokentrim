@@ -58,7 +58,12 @@ export async function POST(req: Request) {
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
-    if (!res.ok) return fallback("The AI helper is unavailable right now. Please fill in the form manually.");
+    if (!res.ok) {
+      // Log only the HTTP status and Google's error status word, never the body or key.
+      const err = (await res.json().catch(() => null)) as { error?: { status?: string } } | null;
+      console.error("gemini call failed:", res.status, err?.error?.status ?? "unknown");
+      return fallback("The AI helper is unavailable right now. Please fill in the form manually.");
+    }
 
     const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
     const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
