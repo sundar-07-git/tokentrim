@@ -27,7 +27,7 @@ Rules:
 - Never invent extra lines. Never output numbers as strings.
 
 Supported modelIds:
-- <one line per catalogue model: id (provider, name)>
+- <one line per catalogue model: id (provider, name, rank)> where rank is flagship, mid, small or other
 ```
 
 The model list is generated from the catalogue at runtime, and a test (`keeps the prompt in sync with the model catalogue`) fails if a model id is missing from the prompt.
@@ -48,3 +48,8 @@ An OpenAPI-subset object `{ lines: [ { label, modelId, requestsPerMonth, inputTo
 
 - Not yet verified against the live Gemini API at the time of writing this file: update this section with real failures after testing on the deployed site.
 - Estimated token counts for descriptions with no numbers are rough by nature; that is why they are flagged and editable.
+
+## What went wrong in live testing (2026-12-16)
+
+- First real call on the deployed site: "GPT-4-class" was mapped to the **smallest** OpenAI model, not the flagship the prompt asked for. The model list in the prompt did not say which entry was the flagship. Fix: each model line now carries its rank (flagship, mid, small, other). The value was already marked "guessed" and editable, so a wrong guess shows up in review; re-test after deploy and record the result here.
+- Earlier the call returned 404 because `gemini-2.5-flash-lite` is not available to new keys; the app now uses `gemini-3.1-flash-lite`.

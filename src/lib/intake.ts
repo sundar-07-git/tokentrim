@@ -82,7 +82,7 @@ Rules:
 - Never invent extra lines. Never output numbers as strings.
 
 Supported modelIds:
-${MODELS.map((m) => `- ${m.id} (${m.provider}, ${m.name})`).join("\n")}`;
+${MODELS.map((m) => `- ${m.id} (${m.provider}, ${m.name}, ${m.rank})`).join("\n")}`;
 
 /** JSON schema handed to Gemini's structured-output mode (a subset of OpenAPI). */
 export const INTAKE_RESPONSE_SCHEMA = {

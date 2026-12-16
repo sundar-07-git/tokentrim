@@ -62,15 +62,7 @@ export async function POST(req: Request) {
       // Log only the HTTP status and Google's error status word, never the body or key.
       const err = (await res.json().catch(() => null)) as { error?: { status?: string } } | null;
       console.error("gemini call failed:", res.status, err?.error?.status ?? "unknown");
-      // TEMPORARY DIAGNOSTIC (removed after launch checks): which models can this key use?
-      let debug = `gemini ${res.status} ${err?.error?.status ?? ""} model=${model}`;
-      if (res.status === 404) {
-        const list = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=100", { headers: { "x-goog-api-key": key } })
-          .then((r) => r.json())
-          .catch(() => null);
-        debug += " available=" + ((list?.models ?? []).map((m: { name: string }) => m.name.replace("models/", "")).filter((n: string) => /flash|pro/.test(n)).slice(0, 30).join(","));
-      }
-      return NextResponse.json({ ok: false, fallback: true, message: "The AI helper is unavailable right now. Please fill in the form manually.", debug });
+      return fallback("The AI helper is unavailable right now. Please fill in the form manually.");
       return fallback("The AI helper is unavailable right now. Please fill in the form manually.");
     }
 
