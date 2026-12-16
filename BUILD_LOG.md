@@ -12,9 +12,9 @@ HOW TO USE THIS FILE (delete this comment before submitting):
 
 **Shipped today:** Project set up with Next.js, TypeScript and Tailwind. Cost engine with five levers (downgrade, routing, caching, batch, flat 20% commit), applied in a fixed order. Model catalogue with 25 models from 6 providers. Plain-English intake with schema validation and manual-form fallback. API routes for intake, reports and leads, with per-IP rate limits and a daily LLM spend cap. Results page, share URL and generated share image. 21 tests and a CI workflow. Deployed to Vercel with Supabase and Resend. The first full pass of the documentation files.
 
-**Learned:** A secret key pasted into Vercel had a hidden line break, which made every database call fail. My spend cap is built to fail closed, so it then blocked every request until I stripped whitespace from the variables. A Gemini model name that appears in the docs returned 404 for a new key, so I switched to one that works. I also learned how many developers don't know which feature costs them most: the seven people I spoke to mostly just check a dashboard.
+**Learned:** Keys pasted into Vercel can have a hidden line break in them and you can't see it. Mine broke every database call, and because I made the spend cap block requests when something fails, the whole app just said rate limited. So the error message was pointing at the wrong thing. Also the Gemini model name from the docs gave a 404 with my new key.
 
-**Stuck on:** The broken Supabase key and the Gemini model error, both fixed and live now. Also finding people to interview; I spoke to seven friends and contacts by text and call.
+**Stuck on:** After I deployed, every request got refused, even the very first one. It took me a while because it looked like a rate limit problem. It was actually the Supabase key I pasted into Vercel, it had a line break in it. I only found it after I added a log for the error code and read the Vercel logs. Also lost some time on the Gemini 404.
 
 **Tomorrow:** Write RETRO.md in my own words, record the demo video and add the link to the README, and re-check the price links.
 
