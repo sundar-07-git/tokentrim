@@ -63,3 +63,8 @@ $$;
 
 revoke all on function bump_counter(text, bigint, int, bigint) from public, anon, authenticated;
 grant execute on function bump_counter(text, bigint, int, bigint) to service_role;
+
+-- Newer Supabase projects do not grant table access to API roles automatically.
+-- The server uses the secret (service_role) key, so grant it what it needs.
+grant usage on schema public to service_role;
+grant select, insert, update on table reports, leads, counters to service_role;
