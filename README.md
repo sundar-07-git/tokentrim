@@ -53,11 +53,10 @@ Environment variables are listed in `.env.example`. Secrets are never committed 
 
 Run on the deployed URL (https://tokentrim-rose.vercel.app) with PageSpeed Insights on 2026-12-16, mobile.
 
-| Performance | Accessibility | Best Practices | SEO |
-|---|---|---|---|
-| 100 | 100 | 100 | 100 |
-
-An earlier local run against a production build gave 90 / 100 / 100 for the home page and 89 / 100 / 100 for a report page. The report page was not run on the deployed URL; re-check it before submitting.
+| Page | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| Home | 100 | 100 | 100 | 100 |
+| Report (/r/5e73u2kvza) | 99 | 100 | 100 | 100 |
 
 ## Known limitations
 
