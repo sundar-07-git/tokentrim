@@ -28,10 +28,13 @@ Founder time is the only cost, valued at $50 an hour.
 | Reddit posts | 12 hours = $600 | 2,500 | 1.8 | about $330 |
 | Direct outreach | 20 hours = $1,000 | 400 (higher intent, 3x conversion) | 0.9 | about $1,100 |
 | Newsletters and Discords | 5 hours = $250 | 800 | 0.6 | about $420 |
+| Share links from reports | about 1 hour of upkeep = $50 | 500 | 0.4 | about $125 |
 
 All are below one third of lifetime value ($2,400), so all are profitable at these rates. Direct outreach is the most expensive, but it finds the larger accounts.
 
 ## Conversion needed for profit
+
+The rates needed, from the funnel above and a $2,400 CAC limit: report to email at least 5% (we assume 12%), email to booked call at least 3% of all leads (we assume 7.5%, which is 25% of the 30% with high savings), and call to paying customer at least 3% (we assume 20%). Below these the cheapest channels stop paying back.
 
 To keep CAC under $2,400 on $50-an-hour time, a channel has to produce a customer for under 48 hours of work. At 1,390 visitors per customer, that means roughly 29 visitors per hour of effort, a low bar for HN and Reddit. The risky step is call to customer: at the assumed 20%, Reddit costs about $330 per customer, and it only passes the $2,400 limit if call-to-customer falls below roughly 3%.
 

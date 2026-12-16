@@ -25,7 +25,28 @@ npm run lint && npm run typecheck
 
 Without keys the app still runs: reports are stored in a temp file, the AI intake falls back to the manual form, and emails are skipped. To use a real database, run `supabase/schema.sql` once in the Supabase SQL editor.
 
-Environment variables are listed in `.env.example`. Secrets are never committed and never sent to the browser.
+## Environment variables
+
+Set these in `.env.local` locally and in your host's project settings when deployed. None are committed, and none reach the browser (only `NEXT_PUBLIC_SITE_URL` is public, and it holds a URL).
+
+| Variable | Purpose |
+|---|---|
+| `GEMINI_API_KEY` | Google Gemini key for the plain-English intake (server only) |
+| `GEMINI_MODEL` | Optional model override (default `gemini-3.1-flash-lite`) |
+| `DAILY_LLM_CAP_USD` | Hard daily spend cap for the intake (default 1, never above 5) |
+| `SUPABASE_URL` | Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase secret key (server only) |
+| `RESEND_API_KEY` | Resend key for the report email |
+| `RESEND_FROM` | Sender address (default Resend sandbox sender) |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL used in emails and share links |
+| `RATE_LIMIT_SALT` | Random string used to hash IPs for rate limits |
+
+## Deploy
+
+1. Create a Supabase project and run `supabase/schema.sql` once in the SQL editor (tables, rate-limit function and grants).
+2. Push the repo to GitHub and import it in Vercel (Next.js is detected automatically).
+3. Add the environment variables above in Vercel, then deploy. Redeploy after changing any variable.
+4. Open the site, run a report, and check the share page and preview image. On Resend's free sandbox sender, email only reaches the account owner until you verify a domain.
 
 ## What is in the repo
 
