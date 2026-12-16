@@ -1,69 +1,144 @@
-import Image from "next/image";
+import Link from "next/link";
+import Calculator from "@/components/Calculator";
+import Wave, { Star } from "@/components/Wave";
+import { analyse } from "@/lib/engine";
+import { money, pctSaved } from "@/lib/format";
+import { MODELS } from "@/lib/models";
+import { PROVIDERS, type Workload } from "@/lib/types";
+
+/** Fixed example used for the hero card; the figures are computed, never typed in. */
+const EXAMPLE: Workload = {
+  lines: [
+    { label: "Support bot", modelId: "gpt-6.3-astra", requestsPerMonth: 40_000, inputTokens: 3500, outputTokens: 350, task: "chat", quality: "good", prefixShare: 0.7, batchShare: 0 },
+    { label: "Ticket tagging", modelId: "gpt-6.3-astra", requestsPerMonth: 6_000_000, inputTokens: 600, outputTokens: 20, task: "classification", quality: "cheapest", prefixShare: 0.5, batchShare: 1 },
+  ],
+};
+const example = analyse(EXAMPLE);
+
+const TICKER = ["downgrade the model", "cache the prefix", "batch the night jobs", "route the easy half", "keep the quality bar"];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <>
+      {/* ---------- hero (warm) ---------- */}
+      <section className="theme-warm dots relative overflow-hidden">
+        <Star className="float absolute right-[8%] top-10 hidden text-[var(--accent)] sm:block" size={54} />
+        <Star className="float absolute bottom-16 left-[4%] hidden text-[var(--cool)] sm:block" size={34} />
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-10 lg:grid-cols-[1.3fr_1fr]">
+          <div>
+            <p className="badge rise">Free · no login · takes 2 minutes</p>
+            <h1 className="display rise-2 mt-5 text-5xl sm:text-7xl">
+              Your LLM bill, <span className="marker">trimmed</span>.
+            </h1>
+            <p className="rise-3 mt-6 max-w-xl text-lg sm:text-xl">
+              Most teams pick one model at launch and never look again. Tell us what you run and see which cheaper
+              model, cache, batch and routing moves cut the bill, priced from each provider&apos;s official page.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a href="#calculator" className="btn text-lg">
+                Trim my bill
+              </a>
+              <Link href="/methodology" className="btn btn-ghost text-lg">
+                See how we calculate
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-sm">
+            <div className="card p-6">
+              <p className="hint font-bold uppercase tracking-wide">Example report</p>
+              <p className="mt-2 text-sm">Support bot + nightly ticket tagging, everything on a flagship model</p>
+              <p className="display mt-4 text-6xl">
+                <span className="marker">-{pctSaved(example.savingsPct)}</span>
+              </p>
+              <p className="mt-3 text-sm">
+                {money(example.currentMonthly)} a month down to {money(example.optimisedMonthly)}, computed by our engine
+                from the example workload. Your numbers will differ, and we say so when there is little to save.
+              </p>
+            </div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 120 120"
+              className="spin-slow absolute -right-3 -top-12 h-24 w-24 sm:-right-8 sm:-top-14 sm:h-28 sm:w-28"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              <defs>
+                <path id="circ" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" />
+              </defs>
+              <circle cx="60" cy="60" r="58" fill="var(--accent)" />
+              <text fill="var(--on-accent)" fontSize="11.5" fontWeight="800" letterSpacing="2">
+                <textPath href="#circ">PRICES FROM OFFICIAL PAGES · NO GUESSWORK ·</textPath>
+              </text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      {/* ticker band in the accent colour */}
+      <div aria-hidden="true" className="-rotate-1 overflow-hidden bg-[var(--accent)] py-3 text-[var(--on-accent)]">
+        <div className="ticker-track display text-xl">
+          {[...TICKER, ...TICKER, ...TICKER, ...TICKER].map((t, i) => (
+            <span key={i} className="mx-6 whitespace-nowrap">
+              {t} <Star className="mx-2 inline-block" size={16} />
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <Wave from="warm" to="cool" />
+
+      {/* ---------- calculator (cool) ---------- */}
+      <section id="calculator" className="theme-cool scroll-mt-4 py-12">
+        <div className="mx-auto max-w-5xl px-5 pb-8">
+          <h2 className="display text-4xl sm:text-6xl">
+            Start with <span className="marker">your</span> numbers
+          </h2>
+        </div>
+        <Calculator />
+      </section>
+
+      <Wave from="cool" to="warm" flip />
+
+      {/* ---------- how it works (warm) ---------- */}
+      <section className="theme-warm py-14">
+        <div className="mx-auto max-w-6xl px-5">
+          <h2 className="display text-4xl sm:text-5xl">
+            Maths you can <span className="marker">check</span>
+          </h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {[
+              ["1", "Tell us the workload", "Model, volume, token sizes, task and quality bar. Or describe it in words and review what the AI extracted."],
+              ["2", "Deterministic engine", `No AI in the maths. ${MODELS.length} models across ${PROVIDERS.length} providers, every price traced to an official page, levers applied in a fixed order so savings are never double counted.`],
+              ["3", "Share or save it", "Each report has its own public link with a preview image. Your email is only asked for after you see results, and never appears on the public page."],
+            ].map(([n, h, p]) => (
+              <article key={n} className="card p-6">
+                <p className="display text-5xl text-[var(--accent)]" aria-hidden="true">
+                  {n}
+                </p>
+                <h3 className="mt-2 text-xl font-extrabold">{h}</h3>
+                <p className="mt-2">{p}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer className="theme-cool overflow-hidden px-5 pt-12">
+        <div className="mx-auto max-w-6xl">
+          <p className="max-w-2xl">
+            Tokentrim is built for engineers and founders who run LLM workloads. Recommendations are estimates from
+            published list prices and our own tier judgements, not a guarantee. Always test a cheaper model on your own
+            data before you switch.
+          </p>
+          <p className="mt-3 text-sm">
+            <Link href="/methodology" className="underline underline-offset-4">
+              Methodology, sources and assumptions
+            </Link>
+          </p>
+          <p aria-hidden="true" className="display -mb-3 mt-8 select-none whitespace-nowrap text-[22vw] leading-[0.8] opacity-95 sm:text-[17vw]">
+            tokentrim
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </footer>
+    </>
   );
 }

@@ -1,26 +1,231 @@
 @import "tailwindcss";
 
+/*
+ * Exactly three colours, defined once.
+ *   warm   peach   page / card surfaces
+ *   cool   teal    text and shapes on warm sections, surfaces on cool sections
+ *   accent raspberry  buttons, highlighted words, badges only (never paragraph text)
+ * Everything else is a mix of these. Contrast is checked by scripts/check-contrast.mjs.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --warm: #ffe6d2;
+  --cool: #0a4d52;
+  --accent: #c2185b;
+  --on-accent: #ffffff;
+  --warm-soft: color-mix(in srgb, var(--warm) 45%, white);
+  --cool-soft: color-mix(in srgb, var(--cool) 12%, var(--warm));
+  --line: color-mix(in srgb, var(--cool) 28%, transparent);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-warm: var(--warm);
+  --color-cool: var(--cool);
+  --color-accent: var(--accent);
+  --color-warm-soft: var(--warm-soft);
+  --color-cool-soft: var(--cool-soft);
+  --font-display: var(--font-display), ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-sans: var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--warm);
+  color: var(--cool);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.theme-warm {
+  background: var(--warm);
+  color: var(--cool);
+  --surface: var(--warm-soft);
+  --ink: var(--cool);
+}
+.theme-cool {
+  background: var(--cool);
+  color: var(--warm);
+  --surface: var(--warm);
+  --ink: var(--cool);
+}
+
+@layer components {
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  font-weight: 800;
+}
+
+/* highlighted word in a tilted marker box */
+.marker {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 0.02em 0.22em 0.08em;
+  transform: rotate(-2deg);
+  border-radius: 0.14em;
+}
+
+/* hard offset shadow, presses in on hover */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  border: 2.5px solid var(--cool);
+  border-radius: 0.75rem;
+  padding: 0.8rem 1.25rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 4px 4px 0 var(--cool);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+  min-height: 44px;
+}
+.btn:hover:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--cool);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-ghost {
+  background: var(--warm-soft);
+  color: var(--cool);
+}
+.theme-cool .btn {
+  border-color: var(--warm);
+  box-shadow: 4px 4px 0 var(--warm);
+}
+.theme-cool .btn:hover:not(:disabled) {
+  box-shadow: 1px 1px 0 var(--warm);
+}
+
+.card {
+  background: var(--surface, var(--warm-soft));
+  color: var(--cool);
+  border: 2.5px solid var(--cool);
+  border-radius: 1.1rem;
+  box-shadow: 6px 6px 0 var(--cool);
+}
+.theme-cool .card {
+  border-color: var(--warm);
+  box-shadow: 6px 6px 0 var(--warm);
+}
+
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.field {
+  width: 100%;
+  background: #fff;
+  color: var(--cool);
+  border: 2px solid var(--cool);
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  min-height: 44px;
+  font: inherit;
+}
+.field:focus-visible,
+.btn:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+}
+.hint {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--cool) 30%, transparent) 1.6px, transparent 1.6px);
+  background-size: 18px 18px;
+}
+.theme-cool .dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--warm) 28%, transparent) 1.6px, transparent 1.6px);
+}
+}
+
+/* ambient motion: everything is readable at rest */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
   }
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(8deg);
+  }
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 30s linear infinite;
+}
+.rise {
+  animation: rise 0.6s ease-out both;
+}
+.rise-2 {
+  animation: rise 0.6s 0.12s ease-out both;
+}
+.rise-3 {
+  animation: rise 0.6s 0.24s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .spin-slow,
+  .float,
+  .ticker-track,
+  .rise,
+  .rise-2,
+  .rise-3 {
+    animation: none;
+  }
 }
