@@ -47,6 +47,15 @@ Environment variables are listed in `.env.example`. Secrets are never committed 
 4. **Postgres counters for rate limits and the spend cap.** One fewer service and an atomic fixed window. Trade-off: a write hotspot at high volume and a fixed window is bursty; see ARCHITECTURE.md.
 5. **Quality tiers are our judgement, in five classes.** Honest and simple, but not benchmarked per model. Trade-off: recommendations can be wrong for your workload, so the report says to test on your own data.
 
+## Lighthouse (mobile)
+
+Measured 2026-12-16 with Lighthouse 12 against a local production build (simulated mobile throttling), not the deployed site, so re-run it on the live URL before relying on it.
+
+| Page | Performance | Accessibility | Best Practices |
+|---|---|---|---|
+| Home | 90 | 100 | 100 |
+| Report | 89 | 100 | 100 |
+
 ## Known limitations
 
 - Prices come from list pages, were checked on 2026-12-16 and change often; re-verify before relying on a number.
