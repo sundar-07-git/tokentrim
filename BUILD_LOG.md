@@ -8,15 +8,15 @@ HOW TO USE THIS FILE (delete this comment before submitting):
 
 ## Day 1 — 2026-12-16
 
-**Hours worked:** TODO (your real hours)
+**Hours worked:** 3
 
 **Shipped today:** Project set up with Next.js, TypeScript and Tailwind. Cost engine with five levers (downgrade, routing, caching, batch, flat 20% commit), applied in a fixed order. Model catalogue with 25 models from 6 providers. Plain-English intake with schema validation and manual-form fallback. API routes for intake, reports and leads, with per-IP rate limits and a daily LLM spend cap. Results page, share URL and generated share image. 21 tests and a CI workflow. Deployed to Vercel with Supabase and Resend. The first full pass of the documentation files.
 
-**Learned:** TODO (in your own words). Facts from today you could use: a key pasted into Vercel had a hidden line break that made every database call fail, and the spend cap then blocked all requests because it is designed to fail closed. A Gemini model name that worked in docs returned 404 for a new key.
+**Learned:** A secret key pasted into Vercel had a hidden line break, which made every database call fail. My spend cap is built to fail closed, so it then blocked every request until I stripped whitespace from the variables. A Gemini model name that appears in the docs returned 404 for a new key, so I switched to one that works. I also learned how many developers don't know which feature costs them most: the seven people I spoke to mostly just check a dashboard.
 
-**Stuck on:** TODO
+**Stuck on:** The broken Supabase key and the Gemini model error, both fixed and live now. Also finding people to interview; I spoke to seven friends and contacts by text and call.
 
-**Tomorrow:** TODO (for example: read the engine code end to end, record the demo video, start the customer conversations)
+**Tomorrow:** Write RETRO.md in my own words, record the demo video and add the link to the README, and re-check the price links.
 
 ## Day 2 — 2026-12-17
 
