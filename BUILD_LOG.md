@@ -28,7 +28,7 @@ HOW TO USE THIS FILE (delete this comment before submitting):
 
 **Stuck on:** Could not push. The GitHub login in the place I worked was not valid, so the commit is saved as a patch and I still have to apply it to my repo and push. (Later the same day, Claude redid the fix and test in a new session and pushed it.)
 
-**Tomorrow:** 
+**Tomorrow:** Write RETRO.md in my own words and record the demo video.
 
 ## Day 3 — 2026-12-18
 
