@@ -19,7 +19,7 @@ cd tokentrim
 npm ci
 cp .env.example .env.local   # fill in your own keys; every one is optional locally
 npm run dev                  # http://localhost:3000
-npm test                     # 21 tests
+npm test                     # 22 tests
 npm run lint && npm run typecheck
 ```
 
@@ -56,7 +56,7 @@ Set these in `.env.local` locally and in your host's project settings when deplo
 | PRICING_SOURCES.md | Every price, official URL, date checked |
 | MODEL_TIERS.md | Quality tiers per task type, with caveats |
 | PROMPTS.md | The intake prompt, schema and why |
-| TESTS.md | What the 21 tests prove |
+| TESTS.md | What the 22 tests prove |
 | GTM.md, UNIT_ECONOMICS.md | Go-to-market plan and cost model |
 | BUILD_LOG.md, RETRO.md | Daily log and retrospective |
 | CUSTOMER_CONVERSATIONS.md | Notes from three real conversations |

@@ -1,8 +1,8 @@
 # TESTS.md
 
-Run with `npm test` (Vitest). CI (`.github/workflows/ci.yml`) runs lint, type-check and tests on every push. 21 tests, no network, no database.
+Run with `npm test` (Vitest). CI (`.github/workflows/ci.yml`) runs lint, type-check and tests on every push. 22 tests, no network, no database.
 
-## Engine (`tests/engine.test.ts`, 11 tests)
+## Engine (`tests/engine.test.ts`, 12 tests)
 
 | Test | What it proves |
 |---|---|
@@ -16,6 +16,7 @@ Run with `npm test` (Vitest). CI (`.github/workflows/ci.yml`) runs lint, type-ch
 | **does not double count**: lever savings sum exactly to the total and caching is priced on the kept model | The required no-double-count test |
 | is honest when the setup is already efficient | Only the flat commit discount remains, flagged as already efficient |
 | flags a swap it will not make when the current model is below the requested tier | No silent upgrades |
+| pluralises the tier gap in trade-off text, above and below | "1 tier" and "2 tiers" read correctly in both directions |
 | rejects unknown model ids | Unknown ids cannot be priced |
 
 ## LLM output validation (`tests/intake.test.ts`, 10 tests)
