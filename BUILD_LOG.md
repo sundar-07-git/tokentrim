@@ -20,13 +20,13 @@ HOW TO USE THIS FILE (delete this comment before submitting):
 
 ## Day 2 — 2026-12-17
 
-**Hours worked:** 
+**Hours worked:** 3
 
-**Shipped today:** 
+**Shipped today:** Read engine.ts and engine.test.ts all the way through. Ran npm test, all 21 passed. Found a small bug in the trade-off text: when an option was two tiers below our pick it said "2 tier below" instead of "2 tiers below". Fixed it, added a test for singular and plural in both directions (22 tests now, and I checked the new test fails on the old code). Commit message is "fix: pluralise 'tiers below' in option trade-off text".
 
-**Learned:** 
+**Learned:** The engine applies the levers in a fixed order and each saving is cost before minus cost after, so nothing gets counted twice. That is why the test checks the lever savings add up exactly to the total. I also saw the tier text is built from small pieces, so it is easy to fix one branch and forget the other.
 
-**Stuck on:** 
+**Stuck on:** Could not push. The GitHub login in the place I worked was not valid, so the commit is saved as a patch and I still have to apply it to my repo and push. (Later the same day, Claude redid the fix and test in a new session and pushed it.)
 
 **Tomorrow:** 
 
