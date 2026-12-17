@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { analyse, analyseLine, portionCost, requiredTier, ASSUMPTIONS } from "@/lib/engine";
+import { analyse, analyseLine, portionCost, requiredTier, tradeoffText, ASSUMPTIONS } from "@/lib/engine";
 import { MODELS, getModel } from "@/lib/models";
 import { LEVERS, type WorkloadLine } from "@/lib/types";
 
@@ -114,6 +114,15 @@ describe("cost engine", () => {
     const r = analyseLine(line({ modelId: "ministral-3-3b", task: "agentic", quality: "frontier" }));
     expect(r.recommendedId).toBe("ministral-3-3b");
     expect(r.notes.join(" ")).toMatch(/did not suggest a swap/);
+  });
+
+  it("pluralises the tier gap in trade-off text, above and below", () => {
+    const text = (from: 1 | 2 | 3, to: 1 | 2 | 3) =>
+      tradeoffText({ tier: from, leveredCost: 10 }, { tier: to, leveredCost: 5 }, false);
+    expect(text(2, 1)).toMatch(/^1 tier above /);
+    expect(text(3, 1)).toMatch(/^2 tiers above /);
+    expect(text(1, 2)).toMatch(/^1 tier below /);
+    expect(text(1, 3)).toMatch(/^2 tiers below /);
   });
 
   it("rejects unknown model ids", () => {

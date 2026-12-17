@@ -150,11 +150,11 @@ export const LOW_SAVINGS = 50;
 
 const fmtMoney = (n: number) => (n >= 100 ? `$${Math.round(n).toLocaleString("en-US")}` : `$${n.toFixed(2)}`);
 
-function tradeoffText(opt: { tier: Tier; leveredCost: number }, rec: { tier: Tier; leveredCost: number }, isRec: boolean): string {
+export function tradeoffText(opt: { tier: Tier; leveredCost: number }, rec: { tier: Tier; leveredCost: number }, isRec: boolean): string {
   if (isRec) return "Our pick: lowest list price that meets your quality bar.";
   const dTier = opt.tier - rec.tier;
   const dCost = opt.leveredCost - rec.leveredCost;
-  const tierPart = dTier > 0 ? `${dTier} tier${dTier > 1 ? "s" : ""} above` : dTier < 0 ? `${-dTier} tier below` : "same tier as";
+  const tierPart = dTier > 0 ? `${dTier} tier${dTier > 1 ? "s" : ""} above` : dTier < 0 ? `${-dTier} tier${dTier < -1 ? "s" : ""} below` : "same tier as";
   const costPart = dCost >= 0 ? `${fmtMoney(dCost)}/mo more` : `${fmtMoney(-dCost)}/mo less`;
   return `${tierPart} our pick for ${costPart}.`;
 }
