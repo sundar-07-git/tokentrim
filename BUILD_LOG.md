@@ -32,15 +32,15 @@ HOW TO USE THIS FILE (delete this comment before submitting):
 
 ## Day 3 — 2026-12-18
 
-**Hours worked:** 
+**Hours worked:** 3
 
-**Shipped today:** 
+**Shipped today:** First draft of RETRO.md. Answers 1 and 3 are drafted from the real bugs (the Supabase key line break and the "GPT-4-class" intake mistake). Answers 2 and 4 are partly drafted and still have bracketed parts I have to fill in myself. Answer 5, the self-ratings, is not done.
 
-**Learned:** 
+**Learned:** A prompt can only use what it shows the model. My model list had no rank on it, so "GPT-4-class" went to the smallest model. Also, a fail-closed safeguard hides the real error unless the message says what actually failed.
 
-**Stuck on:** 
+**Stuck on:** Question 2 and the second half of question 4. I need a decision I really reversed, and I have to be exact about what I reviewed myself versus what Claude wrote.
 
-**Tomorrow:** 
+**Tomorrow:** Finish RETRO.md in my own words (fill in the brackets and the ratings). Record the demo video and add the link to the README.
 
 ## Day 4 — 2026-12-19
 
