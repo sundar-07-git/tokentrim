@@ -44,27 +44,27 @@ HOW TO USE THIS FILE (delete this comment before submitting):
 
 ## Day 4 — 2026-12-19
 
-**Hours worked:** 
+**Hours worked:** 0
 
-**Shipped today:** 
+**Shipped today:** Nothing. I was not well today, so I did no work.
 
-**Learned:** 
+**Learned:** Nothing new today.
 
-**Stuck on:** 
+**Stuck on:** My health. I lost the day.
 
-**Tomorrow:** 
+**Tomorrow:** Rest, then do the most important remaining work.
 
 ## Day 5 — 2026-12-20
 
-**Hours worked:** 
+**Hours worked:** 0
 
-**Shipped today:** 
+**Shipped today:** Nothing. I was not well today, so I did no work.
 
-**Learned:** 
+**Learned:** Nothing new today.
 
-**Stuck on:** 
+**Stuck on:** My health. I lost the day.
 
-**Tomorrow:** 
+**Tomorrow:** Rest, then do the most important remaining work.
 
 ## Day 6 — 2026-12-21
 
