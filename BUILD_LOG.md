@@ -70,10 +70,10 @@ HOW TO USE THIS FILE (delete this comment before submitting):
 
 **Hours worked:** 
 
-**Shipped today:** 
+**Shipped today:** Filled in the build log for Day 4 and Day 5 (committed as docs: build log days 4 and 5). Found a duplicate line in the intake route that can never run; not fixed yet.
 
-**Learned:** 
+**Learned:** Reading the code closely finds dead code that tests don't catch.
 
-**Stuck on:** 
+**Stuck on:** My health was not good for the last few days, so I lost time.
 
-**Tomorrow:** 
+**Tomorrow:** Remove the duplicate line, finish RETRO.md and the demo video, and submit the form.
